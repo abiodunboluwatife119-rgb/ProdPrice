@@ -12,67 +12,99 @@
 
 <body onload="showButtons(), getFromLocal()">
     <div class="container" style="max-width: 1300px;">
-        <nav class="navbar navbar-dark bg-dark shadow mb-4">
-            <div class="container">
-                <a class="navbar-brand fs-3 fw-bold" href="#">
-                    🛍️ Product Listing Page
-                </a>
+        <section class="hero">
+
+            <h1 class="hero-title">
+                🛍 ProductHub
+            </h1>
+
+            <h3 class="hero-text">
+                Your One-Stop Destination for Amazing Products.
+            </h3>
+
+            <p class="hero-text">
+                Explore ranging options of carefully selected products, discover exclusive deals, <br>
+                and shop with confidence, all from one convenient hub.
+            </p>
+        </section>
+
+        <div class="dashboard">
+            <div class="card dashboard-card shadow-lg border-0 rounded-4 p-3 mb-3">
+                <div class="row g-3">
+                    <div class="col-md-3">
+                        <input class="form-control mb-3" type="text" id="prodName" placeholder="&#127991;Product Name"
+                            autofocus />
+                    </div>
+                    <div class="col-md-3">
+                        <input class="form-control mb-3" type="text" id="prodPrice"
+                            placeholder="&#128178;Enter Price" />
+                    </div>
+                    <div class="col-md-3">
+                        <input class="form-control mb-3" type="text" id="prodQuantity"
+                            placeholder="&#128221;Enter Quantity" />
+                    </div>
+                    <div class="col-md-3">
+                        <input class="form-control mb-3" type="text" id="prodImage" placeholder="Enter ImageURL" />
+                    </div>
+                </div>
             </div>
-        </nav>
-        <div class="card shadow-lg border-0 rounded-4 p-3 mb-3">
-            <div class="row g-3">
-                <div class="col-md-3">
-                    <input class="form-control mb-3" type="text" id="prodName" placeholder="&#127991;Product Name"
-                        autofocus />
+            <button class="btn btn-success w-100 mt-3 mb-3" onclick="submitProduct()">&#10133; Add
+                Product</button><br />
+
+            <div class="card shadow-sm border-0 rounded-4 p-4 mb-5">
+
+                <h5 class="fw-bold mb-3">Search Products</h5>
+
+                <div class="input-group">
+                    <span class="input-group-text">🔍</span>
+
+                    <input id="searchInput" type="text" class="form-control" placeholder="Search products..."
+                        onkeyup="searchItem()">
                 </div>
-                <div class="col-md-3">
-                    <input class="form-control mb-3" type="text" id="prodPrice" placeholder="&#128178;Enter Price" />
-                </div>
-                <div class="col-md-3">
-                    <input class="form-control mb-3" type="text" id="prodQuantity"
-                        placeholder="&#128221;Enter Quantity" />
-                </div>
-                <div class="col-md-3">
-                    <input class="form-control mb-3" type="text" id="prodImage" placeholder="Enter ImageURL" />
-                </div>
+
             </div>
         </div>
-        <button class="btn btn-success w-100 mt-3 mb-3" onclick="submitProduct()">&#10133; Add Product</button><br />
 
-        <div class="card shadow-sm border-0 rounded-4 p-4 mb-5">
-
-            <h5 class="fw-bold mb-3">Search Products</h5>
-
-            <div class="input-group">
-                <span class="input-group-text">🔍</span>
-
-                <input id="searchInput" type="text" class="form-control" placeholder="Search products..."
-                    onkeyup="searchItem()">
-            </div>
-
-        </div>
-
-        <div class="row mt-4">
+        <div class="row mt-4 g-4">
 
             <!-- Products -->
             <div class="col-lg-8">
-                <div id="result" class="d-flex flex-wrap gap-3"></div>
+
+                <div class="card dashboard-section shadow-lg">
+
+                    <div class="section-header">
+                        <h3>📦 Products</h3>
+                        <span id="productCount">0 Products</span>
+                    </div>
+
+                    <div id="result" class="d-flex flex-wrap gap-4 mt-4"></div>
+
+                </div>
+
             </div>
 
             <!-- Shopping Cart -->
             <div class="col-lg-4">
-                <div class="card shadow-lg border-0 rounded-4 p-3">
-                    <h3 class="fw-bold mb-3">
-                        🛒 Shopping Cart
-                    </h3>
-                    <div id="cartResult"></div>
+
+                <div class="card dashboard-section shadow-lg">
+
+                    <div class="section-header">
+                        <h3>🛒 Shopping Cart</h3>
+                        <span id="cartCount">0 Items</span>
+                    </div>
+
+                    <div id="cartResult" class="mt-4"></div>
+
                 </div>
+
             </div>
+
         </div>
         <br /><br />
         <div id="disp" class="text-center mt-4">
             <button class="btn btn-outline-secondary rounded-pill px-4 me-2" onclick="deleteLast()">delete last</button>
-            <button class="btn btn-outline-secondary rounded-pill px-4 me-2" onclick="clearItems()">delete all</button><br />
+            <button class="btn btn-outline-secondary rounded-pill px-4 me-2" onclick="clearItems()">delete
+                all</button><br />
         </div>
 
         <script>
@@ -132,7 +164,7 @@
             }
 
             const searchItem = () => {
-                const searchTerm = searchInp.value.trim().toLowerCase();
+                const searchTerm = searchInput.value.trim().toLowerCase();
 
                 if (searchTerm === "") {
                     displayProd();
@@ -178,45 +210,65 @@
                     let realIndex = prodArray.indexOf(products[i]);
 
                     result.innerHTML += `
-        <div class="card shadow" style="width: 18rem;">
-            <img src="${products[i].prodImage}" class="card-img-top" alt="Product Image" style="height:220px; object-fit:cover;">
+        <div class="card product-card shadow" style="width: 18rem;">
 
-            <div class="card-body">
-                <h5 class="card-title">${products[i].prodName}</h5>
+    <img src="${products[i].prodImage}"
+         class="card-img-top"
+         alt="Product Image">
 
-                <p class="card-text">
-                    <strong>Quantity:</strong> ${products[i].prodQuantity}
-                </p>
+    <div class="card-body">
 
-                <p class="card-text">
-                    <strong>Price:</strong> $${products[i].prodPrice}
-                </p>
+        <h5 class="card-title fw-bold mb-2">
+            ${products[i].prodName}
+        </h5>
 
-                <div class="d-flex gap-2 mb-2">
-                    <button class="btn btn-danger"
-                        onclick="deleteItem(${realIndex})">
-                        Delete
-                    </button>
+        <div class="product-details">
 
-                    <button class="btn btn-primary"
-                        onclick="editItem(${realIndex})">
-                        Edit
-                    </button>
-                </div>
+            <span>
+                📦 Qty: ${products[i].prodQuantity}
+            </span>
 
-                <button
-                    id="cart${realIndex}"
-                    class="btn text-white w-100"
-                    style="background-color:${products[i].cartAdded ? "green" : "black"}"
-                    onclick="addToCart(${realIndex})">
+            <span class="price">
+                $${products[i].prodPrice}
+            </span>
 
-                    ${products[i].cartAdded ? "✅ Added" : "🛒 Add to Cart"}
-
-                </button>
-            </div>
         </div>
+
+        <button
+            id="cart${realIndex}"
+            class="btn cart-btn w-100 mt-3"
+            style="background:${products[i].cartAdded ? "#16a34a" : "#111827"}; color:white;"
+            onclick="addToCart(${realIndex})">
+
+            ${products[i].cartAdded ? "✅ Added to Cart" : "🛒 Add to Cart"}
+
+        </button>
+
+        <div class="action-buttons mt-3">
+
+            <button class="btn btn-primary"
+                onclick="editItem(${realIndex})">
+
+                ✏ Edit
+
+            </button>
+
+            <button class="btn btn-danger"
+                onclick="deleteItem(${realIndex})">
+
+                🗑 Delete
+
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
         `;
                 }
+                document.getElementById("productCount").innerText =
+                    `${products.length} Product${products.length !== 1 ? "s" : ""}`;
             }
 
             function displayCart() {
@@ -224,6 +276,9 @@
                 cartResult.innerHTML = "";
 
                 const cartItems = prodArray.filter(product => product.cartAdded);
+
+                document.getElementById("cartCount").innerText =
+                    `${cartItems.length} Item${cartItems.length !== 1 ? "s" : ""}`;
 
                 if (cartItems.length === 0) {
                     cartResult.innerHTML = `
